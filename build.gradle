@@ -1,0 +1,20 @@
+plugins {
+    id 'java'
+    id 'antlr'
+    id 'application'
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+    antlr 'org.antlr:antlr4:4.13.2'
+    implementation 'org.antlr:antlr4-runtime:4.13.2'
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+
+generateGrammarSource {
+    arguments += ['-visitor', '-no-listener', '-package', 'coba.parser']
+}
+
+application { mainClass = 'StupsCompiler' }
