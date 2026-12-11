@@ -3,7 +3,9 @@ import coba.parser.AstBuilder;
 import coba.parser.MiniJavaParser;
 import coba.parser.MiniJavaLexer;
 import coba.parser.ThrowingErrorListener;
+import coba.types.TypeChecker;
 import coba.util.ParseError;
+import coba.util.TypeError;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
@@ -38,9 +40,13 @@ public class StupsCompiler {
 
             MiniJavaParser.ProgrammContext tree = parser.programm();
             Program ast = (Program) new AstBuilder().visit(tree);
+            new TypeChecker().check(ast);
 
         } catch (ParseError e) {
             System.out.println("Parse Error: " + e.getMessage());
-        }
+
+        } catch (TypeError e) {
+        System.out.println("Type Error: " + e.getMessage());
+    }
     }
 }

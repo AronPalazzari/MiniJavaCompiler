@@ -8,7 +8,7 @@ public enum Type {
         return switch(string){
             case "int" -> INT;
             case "double" -> DOUBLE;
-            case "string" -> STRING;
+            case "String" -> STRING;
             case "boolean" -> BOOLEAN;
             case "void" -> VOID;
             default -> throw new IllegalArgumentException("Unknown Type: " + string);
