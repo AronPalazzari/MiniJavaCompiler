@@ -25,9 +25,3 @@ java -cp "build/classes/java/main;tools/antlr-4.13.2-complete.jar" StupsCompiler
 
 Unix:
 java -cp "build/classes/java/main:tools/antlr-4.13.2-complete.jar" StupsCompiler -compile <Datei.java>
-
-Linux/macOS:
-java -cp "build/classes/java/main:tools/antlr-4.13.2-complete.jar" StupsCompiler -compile <Datei.java>
-=======
-java -cp "build/classes/java/main;<...>" StupsCompiler -compile <Datei.java>
->>>>>>> db9b8198244346d769ef5c1cf891c5e8893ecba3
