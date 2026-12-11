@@ -19,6 +19,7 @@ Voraussichtlich fertig: spätestens 05.02.2027
 Die ANTLR-Runtime (`antlr-4.13.2-complete.jar`) muss im Classpath liegen.
 (Die JAR von antlr.org herunterladen und nach `tools/` legen.)
 
+
 Windows:
 java -cp "build/classes/java/main;tools/antlr-4.13.2-complete.jar" StupsCompiler -compile <Datei.java>
 
